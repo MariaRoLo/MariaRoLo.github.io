@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>María Fernanda Rodríguez</title>
+<meta name="description" content="Backend developer in Bogotá. Java, Spring Boot and ecommerce integrations, with a working webhook demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ecc9d0'/%3E%3Cpath d='M6 7h3v18H6zm5 0h1v18h-1zm4 0h4v18h-4zm6 0h1v18h-1zm3 0h2v18h-2z' fill='%23272d57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* A multi-part shipping waybill: white top copy, a pale pink carbon copy, blue carbon ink, soft yellow for what matters */
+:root{color-scheme:light dark;--pink:light-dark(#f7eaec,#1a1d2e);--ink:light-dark(#272d57,#e9e4ea);--paper:light-dark(#fff,#23273c);--copy:light-dark(#ecc9d0,#4a3f54);--yellow:light-dark(#f4e3a1,#e6d491);--on-yellow:#272d57;--line:light-dark(#272d5733,#e9e4ea33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pink);color:var(--ink);font:400 1.0625rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:750;font-stretch:118%;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}h3{font-size:1.2rem;line-height:1.25;font-stretch:108%}
+p{margin:0;max-width:62ch}a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:.2em}
+code,textarea,output,pre{font-family:"IBM Plex Mono",Menlo,monospace;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(36px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+label{font-weight:650}textarea,input{width:100%;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:0;padding:10px 12px}
+button{font:650 1rem Archivo,sans-serif;min-height:46px;padding:0 18px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+button.main{background:var(--yellow);color:var(--on-yellow);border-color:var(--on-yellow)}button:active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:flex-end;padding:18px max(5vw,16px) 0}
+nav a{padding:10px 0;font-weight:600}
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+h1{font-size:clamp(2.3rem,5.2vw,4rem);line-height:1}
+.hero p{margin-top:22px;font-size:1.2rem;line-height:1.45;max-width:34ch}.hero p+p{font-size:1.0625rem;line-height:1.55;max-width:46ch;margin-top:16px}
+.bill{position:relative;background:var(--paper);box-shadow:8px 8px 0 var(--copy),8px 8px 0 1.5px var(--ink),0 0 0 1.5px var(--ink);margin-right:10px}
+.bill>div{padding:16px 18px;border-bottom:1.5px solid var(--line)}
+.bill h2{font-size:1.25rem}.bill small{display:block;font-size:.875rem;margin-top:4px;line-height:1.45}
+.bill textarea{display:block;margin-top:8px;font-size:16px;line-height:1.5;resize:vertical;min-height:158px}
+.sig{display:grid;gap:10px}#bars{display:block;width:100%;height:54px;fill:var(--ink)}#sig{font-size:.8125rem;line-height:1.4;min-height:2.8em}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.bill .res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;border:0;min-height:128px}
+#reply{font-size:.9375rem;display:block}#why{font-size:.9375rem;grid-column:1/-1;line-height:1.45}
+#stamp{border:3px solid currentColor;padding:6px 12px;transform:rotate(-7deg);font-weight:800;font-stretch:112%;line-height:1.05;text-align:center;font-size:1.05rem}
+#stamp b{display:block;font-size:1.9rem}#stamp.ok{background:var(--yellow);color:var(--on-yellow)}
+#stamp.hit{animation:hit .22s ease-out}@keyframes hit{from{transform:rotate(-7deg) scale(1.5);opacity:0}}
+.ideas{list-style:none;margin:32px 0 0;padding:0;border-top:1.5px solid var(--ink);max-width:46ch}.ideas li{padding:14px 0;border-bottom:1.5px solid var(--ink)}.ideas b{display:block}
+@media(max-width:860px){.ideas{max-width:none}.hero .in{grid-template-columns:minmax(0,1fr)}.hero p,.hero p+p{max-width:56ch}nav{justify-content:flex-start}}
+</style>
+<nav aria-label="Sections"><a href="#webhook">Webhook</a><a href="#catalog">Catalog</a><a href="#work">Work</a><a href="https://github.com/MariaRoLo">GitHub</a></nav>
+<header class="band hero"><div class="in">
+  <div>
+    <h1>María Fernanda Rodríguez</h1>
+    <p>Backend developer in Bogotá. I connect online stores to the systems that fill their orders.</p>
+    <p>Orders arrive twice, out of nowhere, or from someone who isn’t the store. This waybill is a small receiver that deals with that. Send it an order, then try to fool it.</p>
+    <ul class="ideas">
+      <li><b>Send it twice.</b> The second one is recognised as a repeat.</li>
+      <li><b>Change the order after signing.</b> The signature stops matching.</li>
+      <li><b>Sign it again and send.</b> Now it is a new, valid event.</li>
+    </ul>
+  </div>
+  <section class="bill" aria-label="Webhook simulator">
+    <div><h2>Send an order event</h2><small>A simulation in your browser. It follows the same rules as the Java service, with sample data and a public test secret.</small></div>
+    <div><label for="body">Body</label><textarea id="body" spellcheck="false" autocomplete="off"></textarea></div>
+    <div class="sig"><span><b>Signature</b> (HMAC-SHA256 of the body)</span><svg id="bars" preserveAspectRatio="none" aria-hidden="true"></svg><output id="sig"></output></div>
+    <div class="go"><button class="main" id="send">Send</button><button id="sign">Sign again</button><button id="tamper">Change the order after signing</button><button id="reset">Reset</button></div>
+    <div class="res" role="status"><code id="reply"></code><div id="stamp"></div><p id="why"></p></div>
+  </section>
+</div></header>
+
+<style>
+.white{background:var(--paper)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:32px}
+.rules p{margin-top:8px}.src{margin-top:32px;font-weight:600}
+.lead{margin-top:14px;font-size:1.125rem}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band white" id="webhook"><div class="in">
+  <h2>Why the receiver works this way</h2>
+  <p class="lead">Order Webhook Receiver takes order events in the shape VTEX sends them and stores each status change once.</p>
+  <div class="rules">
+    <div><h3>It checks the signature before reading the JSON</h3><p>The signature covers the exact bytes that were sent. Parsing and rewriting the JSON can change a space, and then a valid order would fail.</p></div>
+    <div><h3>It answers a repeat with 200</h3><p>Senders retry when a reply is slow. An error would make them retry again, so a repeated event is acknowledged and not stored.</p></div>
+    <div><h3>It compares signatures in constant time</h3><p>A normal comparison stops at the first wrong character. Measuring that delay could help someone guess a signature piece by piece.</p></div>
+  </div>
+  <p class="src"><a href="https://github.com/MariaRoLo/order-webhook-receiver">Read the Java code of Order Webhook Receiver</a></p>
+</div></section>
+
+<style>
+#catalog .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:start}
+#catalog p{margin-top:14px}.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.try button{min-height:44px;font:500 .9375rem "IBM Plex Mono",monospace;padding:0 12px}
+.cmp{margin:20px 0 0;border-top:1.5px solid var(--ink)}.cmp div{padding:14px 0;border-bottom:1.5px solid var(--ink)}
+.cmp dt{font-weight:650}.cmp dd{margin:4px 0 0}.cmp code{font-size:.9375rem}.cmp mark{background:var(--yellow);color:var(--on-yellow);padding:1px 4px}
+#account{margin-top:8px;font-family:"IBM Plex Mono",monospace;background:var(--paper)}
+@media(max-width:760px){#catalog .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="catalog"><div class="in">
+  <div>
+    <h2>A store name that could redirect the server</h2>
+    <p class="lead">Catalog Sync API copies products from a VTEX store’s public catalog and serves them through a REST API. You tell it which store to read.</p>
+    <p>That name becomes part of the web address. The first version accepted any text, so a caller could add a slash and send the server to a different domain. The flaw is called server-side request forgery.</p>
+    <p>Now only letters, digits and hyphens are accepted. Tests check that no request leaves for the rejected names.</p>
+    <p class="src"><a href="https://github.com/MariaRoLo/catalog-sync-api/blob/main/src/main/java/com/mfrodriguez/catalogsync/vtex/VtexClient.java">Read the fix in Catalog Sync API</a></p>
+  </div>
+  <div>
+    <label for="account">Store name</label>
+    <input id="account" value="evil.example/" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="try" id="names"></div>
+    <dl class="cmp" aria-live="polite">
+      <div><dt>First version calls</dt><dd id="before"></dd></div>
+      <div><dt>Current version</dt><dd id="after"></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}
+.job ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}.job li{padding:12px 0;border-bottom:1.5px solid var(--line);display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:4px 16px}
+.job p{margin-top:16px}
+footer{background:var(--pink)}footer .in{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:baseline;justify-content:space-between}
+footer h2{font-size:clamp(1.5rem,3vw,2rem)}footer a{font-weight:650;font-size:1.125rem}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}.job li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band white" id="work"><div class="in job">
+  <div>
+    <h2>What I do at work</h2>
+    <p>I’m a systems engineer with more than three years of experience. I work on digital channels for a retail company, in backend development and QA.</p>
+    <p>Most days I’m between VTEX, where orders come in, and Dynamics 365, where the company runs on them. Marketplaces and shipping connect to both.</p>
+    <p>I speak Spanish, and I read and write English at an intermediate to advanced level.</p>
+  </div>
+  <ul>
+    <li><b>Backend</b><span>Java 17, Spring Boot, Hibernate/JPA, Node.js</span></li>
+    <li><b>Data</b><span>PostgreSQL, MySQL</span></li>
+    <li><b>Ecommerce</b><span>VTEX (OMS, Master Data v2, VTEX IO), Dynamics 365, marketplace integrations</span></li>
+    <li><b>Infrastructure</b><span>Docker, Jenkins, AWS EC2, Linux</span></li>
+  </ul>
+</div></section>
+<footer class="band"><div class="in"><h2>See the code</h2><a href="https://github.com/MariaRoLo">github.com/MariaRoLo</a></div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  // Webhook simulator. Same order of checks as WebhookController.java
+  const SECRET = 'dev-secret'; // the public default for local runs, not a real secret
+  const SAMPLE = '{\n  "Domain": "Marketplace",\n  "OrderId": "v500-01",\n  "State": "invoiced",\n  "LastChange": "2026-09-22T10:00:00Z"\n}';
+  const stored = new Set();
+  let signature = '';
+
+  const hmac = async text => {
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(SECRET), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+    return [...new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(text)))]
+      .map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  // The barcode is drawn from the signature: each hex digit sets one bar and the gap after it
+  const drawBars = hex => {
+    let x = 0, bars = '';
+    for (const c of hex) {
+      const n = parseInt(c, 16), w = 1 + (n >> 2);
+      bars += `<rect x="${x}" width="${w}" height="10"/>`;
+      x += w + 1 + (n & 3);
+    }
+    $('bars').setAttribute('viewBox', `0 0 ${x} 10`);
+    $('bars').innerHTML = bars;
+  };
+
+  const sign = async () => {
+    signature = await hmac($('body').value);
+    $('sig').textContent = signature;
+    drawBars(signature);
+  };
+
+  const receive = async (body, sig) => {
+    if (sig !== await hmac(body))
+      return [401, 'Rejected', {error: 'invalid signature'}, 'The body doesn’t match its signature, so nothing was read or stored.'];
+    let hook;
+    try { hook = JSON.parse(body); } catch { hook = undefined; }
+    if (hook === undefined || typeof hook !== 'object' || Array.isArray(hook))
+      return [400, 'Rejected', {error: 'malformed payload'}, 'The signature is right, but the body isn’t a valid order event.'];
+    if (hook?.OrderId == null || hook?.State == null)
+      return [400, 'Rejected', {error: 'OrderId and State are required'}, 'The signature is right, but the event doesn’t say which order or status it is.'];
+    const eventId = `${hook.OrderId}:${hook.State}`;
+    if (stored.has(eventId))
+      return [200, 'Seen', {eventId, duplicate: true}, `Already stored, so it is acknowledged and not saved again. Events stored: ${stored.size}.`];
+    stored.add(eventId);
+    return [202, 'Accepted', {eventId, duplicate: false}, `New event, stored. Send it again to see a retry. Events stored: ${stored.size}.`];
+  };
+
+  const send = async () => {
+    const [code, word, reply, why] = await receive($('body').value, signature);
+    $('reply').textContent = JSON.stringify(reply);
+    $('why').textContent = why;
+    const stamp = $('stamp');
+    stamp.innerHTML = `<b>${code}</b>${word}`;
+    stamp.className = code < 300 ? 'ok' : '';
+    void stamp.offsetWidth; // restart the stamp animation
+    stamp.classList.add('hit');
+  };
+
+  const reset = async () => {
+    stored.clear();
+    $('body').value = SAMPLE;
+    await sign();
+    await send();
+  };
+
+  $('send').onclick = send;
+  $('sign').onclick = async () => { await sign(); $('why').textContent = 'Signed. The barcode now matches this body.'; };
+  $('tamper').onclick = async () => {
+    const body = $('body');
+    body.value = body.value.includes('v500-01') ? body.value.replace('v500-01', 'v500-99') : body.value + ' ';
+    await send();
+  };
+  $('reset').onclick = reset;
+  reset();
+
+  // Store name check. Same pattern as VtexClient.java
+  const ACCOUNT = /^[a-zA-Z0-9][a-zA-Z0-9-]{0,62}$/;
+  const DOMAIN = '.vtexcommercestable.com.br';
+  const check = () => {
+    const name = $('account').value;
+    let host = '';
+    try { host = new URL(`https://${name}${DOMAIN}/api/catalog_system/pub/products/search`).hostname; } catch { }
+    const before = $('before'), after = $('after');
+    before.replaceChildren();
+    if (host) {
+      const el = document.createElement(host.endsWith(DOMAIN) ? 'code' : 'mark');
+      el.textContent = host;
+      before.append(el, host.endsWith(DOMAIN) ? ', a VTEX address.' : ', which isn’t VTEX.');
+    } else before.textContent = 'Nothing: the address isn’t valid.';
+    after.textContent = ACCOUNT.test(name) ? 'Accepts the name and calls the same VTEX address.' : 'Answers 400 and sends no request.';
+  };
+  $('names').innerHTML = ['evil.example/', 'localhost:8080/', 'my-store'].map(n => `<button>${n}</button>`).join('');
+  $('names').onclick = e => { if (e.target.matches('button')) { $('account').value = e.target.textContent; check(); } };
+  $('account').oninput = check;
+  check();
+}
+</script>
+</body>
+</html>
